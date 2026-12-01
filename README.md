@@ -2,7 +2,7 @@
 
 Système de templates Instagram pour Money Talks Club. Il comprend 10 familles de compositions, 4 carrousels complets, des Stories, une version anglaise, un brand book et des guides.
 
-**Brand book en ligne** (privé, à partager depuis le menu Share) : https://claude.ai/artifact/85jjm1reyKQtRAf1MD4STm
+**Site en ligne (brand book complet)** : https://celinlin.github.io/ideas-post-insta-mtc/
 
 ![Aperçu du feed](exports/feed-18.png)
 
