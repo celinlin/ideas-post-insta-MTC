@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>MTC Studio</title>
+<link rel="stylesheet" href="system.css">
+<style>
+  body{padding:40px}
+  .meta{font:500 14px/1.4 Poppins,Arial;color:#2A0819;margin:0 0 10px}
+  body.export{padding:0;background:transparent}
+  body.export .meta{display:none}
+  body.export .page + .page{margin-top:0}
+  .grid-ov{position:absolute;inset:0;pointer-events:none;z-index:99}
+  .grid-ov i{position:absolute;top:0;bottom:0;width:56px;background:rgba(255,0,90,.10)}
+  .grid-ov b{position:absolute;left:72px;right:72px;top:72px;bottom:72px;border:1px dashed rgba(255,0,90,.7)}
+  @media print{body{padding:0}.meta{display:none}.page{break-after:page}.page + .page{margin-top:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="duo-prune" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values=".33 .33 .33 0 0  .33 .33 .33 0 0  .33 .33 .33 0 0  0 0 0 1 0"/>
+    <feComponentTransfer><feFuncR type="table" tableValues="0.165 0.97"/><feFuncG type="table" tableValues="0.031 0.945"/><feFuncB type="table" tableValues="0.098 0.902"/></feComponentTransfer>
+  </filter>
+  <filter id="duo-pistache" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values=".33 .33 .33 0 0  .33 .33 .33 0 0  .33 .33 .33 0 0  0 0 0 1 0"/>
+    <feComponentTransfer><feFuncR type="table" tableValues="0.4 0.886"/><feFuncG type="table" tableValues="0.008 0.902"/><feFuncB type="table" tableValues="0.235 0.745"/></feComponentTransfer>
+  </filter>
+</svg>
+<div id="root"></div>
+<script src="credits.js"></script>
+<script src="templates.js"></script>
+<script src="content-fr.js"></script>
+<script src="content-en.js"></script>
+<script>
+const q = new URLSearchParams(location.search);
+const LANG = window.LANG = q.get('lang') || 'fr';
+window.CREDITS = LANG === 'en' ? CREDITS_EN : CREDITS_FR;
+const PAGES = (LANG === 'en' ? window.PAGES_EN : window.PAGES_FR) || [];
+const byId = Object.fromEntries(PAGES.map(p => [p.id, p]));
+function resolve(p) {
+  if (p.ref) { const base = byId[p.ref]; return { ...base, ...p, bg: p.bg || base.bg, d: { ...base.d, ...(p.d || {}), ...(p.patch || {}) } }; }
+  return p;
+}
+function frTypo(root) {
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let n; while ((n = w.nextNode())) {
+    n.nodeValue = n.nodeValue.replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« ').replace(/(\d) (\d{3})/g, '$1 $2');
+  }
+}
+let list = PAGES.map(resolve);
+if (q.get('id')) list = list.filter(p => q.get('id').split(',').includes(p.id));
+if (q.get('group')) list = list.filter(p => q.get('group').split(',').includes(p.group));
+if (q.get('export')) document.body.classList.add('export');
+const root = document.getElementById('root');
+for (const p of list) {
+  const m = document.createElement('div'); m.className = 'meta'; m.textContent = `${p.id} · ${p.name || ''} · template ${p.tpl}`; root.appendChild(m);
+  const el = document.createElement('div');
+  el.className = 'page' + (p.story ? ' story' : '') + (p.bg ? ' bg-' + p.bg : '');
+  el.id = 'p-' + p.id; el.dataset.id = p.id;
+  el.innerHTML = T[p.tpl](p.d || {});
+  if (q.get('grid')) { let g = '<div class="grid-ov"><b></b>'; for (let i = 0; i < 12; i++) g += `<i style="left:${72 + 80 * i}px"></i>`; el.insertAdjacentHTML('beforeend', g + '</div>'); }
+  root.appendChild(el);
+  if (LANG === 'fr') frTypo(el);
+}
+// Contrôle : signale tout bloc de texte qui déborde du canevas ou de la zone de sécurité.
+window.QA = [];
+document.fonts.ready.then(() => {
+  for (const pg of document.querySelectorAll('.page')) {
+    const pr = pg.getBoundingClientRect();
+    for (const e of pg.querySelectorAll('h1,h2,h3,p,.credit,.label,.kicker,.swipe,.folio')) {
+      const r = e.getBoundingClientRect(); if (!r.width) continue;
+      if (r.right > pr.right - 20 || r.bottom > pr.bottom - 16 || r.left < pr.left + 16 || r.top < pr.top + 16)
+        QA.push(`${pg.dataset.id}: <${e.tagName.toLowerCase()} class="${e.className}"> hors zone (${Math.round(r.left - pr.left)},${Math.round(r.top - pr.top)} → ${Math.round(r.right - pr.left)},${Math.round(r.bottom - pr.top)})`);
+    }
+  }
+  window.READY = true;
+});
+</script>
+</body>
+</html>

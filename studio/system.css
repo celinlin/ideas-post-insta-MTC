@@ -1,0 +1,129 @@
+/* ==========================================================================
+   MONEY TALKS CLUB — Système éditorial Instagram
+   Tokens, grille, styles typographiques et composants partagés.
+   Toutes les valeurs sont exprimées pour un canevas de 1080 px de large.
+   ========================================================================== */
+
+/* ---------- Polices ---------- */
+@font-face{font-family:"Yeseva One";src:url(assets/fonts/yeseva-one-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Poppins";src:url(assets/fonts/poppins-300.woff2) format("woff2");font-weight:300}
+@font-face{font-family:"Poppins";src:url(assets/fonts/poppins-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Poppins";src:url(assets/fonts/poppins-400i.woff2) format("woff2");font-weight:400;font-style:italic}
+@font-face{font-family:"Poppins";src:url(assets/fonts/poppins-500.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Poppins";src:url(assets/fonts/poppins-600.woff2) format("woff2");font-weight:600}
+@font-face{font-family:"Poppins";src:url(assets/fonts/poppins-700.woff2) format("woff2");font-weight:700}
+/* The Seasons (licence payante, incluse dans Canva). Si elle est installée localement elle est utilisée,
+   sinon Cormorant Garamond prend le relais pour le rendu de ces maquettes. */
+@font-face{font-family:"MTC Seasons";src:local("The Seasons"),local("TheSeasons-Regular"),url(assets/fonts/cormorant-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"MTC Seasons";src:local("The Seasons Light"),local("TheSeasons-Light"),url(assets/fonts/cormorant-300.woff2) format("woff2");font-weight:300}
+@font-face{font-family:"MTC Seasons";src:local("The Seasons Italic"),local("TheSeasons-Italic"),url(assets/fonts/cormorant-400i.woff2) format("woff2");font-weight:400;font-style:italic}
+@font-face{font-family:"MTC Seasons";src:local("The Seasons Light Italic"),url(assets/fonts/cormorant-300i.woff2) format("woff2");font-weight:300;font-style:italic}
+@font-face{font-family:"MTC Seasons";src:url(assets/fonts/cormorant-500.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"MTC Seasons";src:url(assets/fonts/cormorant-500i.woff2) format("woff2");font-weight:500;font-style:italic}
+
+/* ---------- Tokens ---------- */
+:root{
+  --prune:#66023C; --pistache:#E2E6BE; --creme:#F7F1E6; --aubergine:#2A0819;
+  --rose:#EDCAD6; --or:#CBAA62; --olive:#6B7140;
+  --taupe:#7A6A66;           /* gris chaud dérivé, crédits sur crème (contraste 5,2 selon la charte) */
+  --f-display:"Yeseva One", Georgia, serif;
+  --f-edit:"MTC Seasons", "Cormorant Garamond", Georgia, serif;
+  --f-text:"Poppins", Arial, sans-serif;
+  /* Grille : 12 colonnes de 56 px, gouttière 24 px, marges 72 px → pas de 80 px */
+  --m:72px; --col:56px; --gut:24px; --step:80px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#d9d4cc}
+body{font-family:var(--f-text);-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;font-kerning:normal;font-feature-settings:"kern","liga"}
+
+/* ---------- Canevas ---------- */
+.page{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--creme);color:var(--aubergine)}
+.page.story{height:1920px}
+.page + .page{margin-top:40px}
+.bg-prune{background:var(--prune);color:var(--pistache)}
+.bg-pistache{background:var(--pistache);color:var(--aubergine)}
+.bg-creme{background:var(--creme);color:var(--aubergine)}
+.bg-aubergine{background:var(--aubergine);color:var(--creme)}
+.bg-rose{background:var(--rose);color:var(--prune)}
+.bg-or{background:var(--or);color:var(--aubergine)}
+.bg-olive{background:var(--olive);color:var(--creme)}
+.c-prune{color:var(--prune)} .c-pistache{color:var(--pistache)} .c-creme{color:var(--creme)}
+.c-aubergine{color:var(--aubergine)} .c-or{color:var(--or)} .c-rose{color:var(--rose)} .c-olive{color:var(--olive)}
+
+/* Positionnement libre sur la grille (les templates utilisent left/top en multiples de 80 + 72) */
+.abs{position:absolute}
+
+/* ---------- Photographie ---------- */
+.ph{position:absolute;overflow:hidden;background:#222}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.bw img{filter:grayscale(1) contrast(1.08) brightness(1.02)}
+.bw-hard img{filter:grayscale(1) contrast(1.3) brightness(.98)}
+.warm img{filter:sepia(.12) saturate(1.05)}
+/* Bichromie MTC : ombres aubergine, lumières crème. À utiliser avec parcimonie (≤ 1 post sur 6). */
+.duo img{filter:url(#duo-prune)}
+.duo-pistache img{filter:url(#duo-pistache)}
+.cutout{position:absolute;display:block}
+.shade-b::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(42,8,25,.72) 0%,rgba(42,8,25,.35) 32%,rgba(42,8,25,0) 55%)}
+.shade-t::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(42,8,25,.55) 0%,rgba(42,8,25,0) 34%)}
+/* Variante : question longue sur photo chargée */
+.shade-strong::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(42,8,25,.9) 0%,rgba(42,8,25,.75) 38%,rgba(42,8,25,0) 66%),linear-gradient(to bottom,rgba(42,8,25,.55) 0%,rgba(42,8,25,0) 16%)}
+/* Variante : texte en haut de l'image */
+.shade-top-strong::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(42,8,25,.85) 0%,rgba(42,8,25,.6) 34%,rgba(42,8,25,0) 58%),linear-gradient(to top,rgba(42,8,25,.55) 0%,rgba(42,8,25,0) 18%)}
+/* Les dégradés ci-dessus ne sont pas décoratifs : ils garantissent le contraste du texte sur photo. */
+
+/* ---------- Styles typographiques ---------- */
+.d-xxl{font-family:var(--f-display);font-size:300px;line-height:.86;letter-spacing:-.02em}
+.d-xl{font-family:var(--f-display);font-size:124px;line-height:.98;letter-spacing:-.012em}
+.d-l{font-family:var(--f-display);font-size:96px;line-height:1.0;letter-spacing:-.01em}
+.d-m{font-family:var(--f-display);font-size:72px;line-height:1.04;letter-spacing:-.005em}
+.d-s{font-family:var(--f-display);font-size:52px;line-height:1.1}
+.h-sans{font-family:var(--f-text);font-weight:600;font-size:60px;line-height:1.08;letter-spacing:-.025em}
+.h-sans-s{font-family:var(--f-text);font-weight:600;font-size:42px;line-height:1.14;letter-spacing:-.02em}
+.deck{font-family:var(--f-edit);font-style:italic;font-weight:400;font-size:50px;line-height:1.12}
+.deck-s{font-family:var(--f-edit);font-style:italic;font-weight:400;font-size:40px;line-height:1.16}
+.edit{font-family:var(--f-edit);font-weight:400}
+.body{font-family:var(--f-text);font-size:31px;line-height:1.46;font-weight:400}
+.body-s{font-family:var(--f-text);font-size:27px;line-height:1.48;font-weight:400}
+.body strong,.body-s strong{font-weight:600}
+.label{font-family:var(--f-text);font-weight:600;font-size:20px;line-height:1;letter-spacing:.16em;text-transform:uppercase}
+.kicker{font-family:var(--f-text);font-weight:500;font-size:24px;line-height:1.2;letter-spacing:.02em}
+.credit{font-family:var(--f-text);font-size:18px;line-height:1.35;font-weight:400;opacity:.82}
+.folio{font-family:var(--f-text);font-size:20px;font-weight:500;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.num{font-variant-numeric:lining-nums tabular-nums}
+.dropcap::first-letter{font-family:var(--f-display);float:left;font-size:128px;line-height:.86;padding:8px 14px 0 0;color:var(--prune)}
+
+/* ---------- Composants ---------- */
+/* Filet de rubrique : nom de rubrique + filet fin jusqu'au bord + folio */
+.rubric{position:absolute;left:var(--m);right:var(--m);top:64px;display:flex;align-items:center;gap:20px}
+.rubric .rule{flex:1;height:2px;background:currentColor;opacity:.9}
+.rubric.bottom{top:auto;bottom:60px}
+/* Logo officiel (PNG fourni par la charte, jamais redessiné) */
+.logo{position:absolute;width:150px;height:auto}
+.logo.s{width:136px} .logo.l{width:300px} .logo.xl{width:440px}
+/* Bloc sources / crédits */
+.src{position:absolute;left:var(--m);right:var(--m);bottom:56px;font-family:var(--f-text);font-size:18px;line-height:1.35}
+.src b{font-weight:600}
+/* Légende annotée : filet fin reliant le texte à un détail de la photo */
+.note{position:absolute;font-family:var(--f-edit);font-style:italic;font-size:32px;line-height:1.1}
+.note::before{content:"";position:absolute;background:currentColor}
+/* Guillemets MTC */
+.quote-mark{font-family:var(--f-display);line-height:.6;font-size:260px}
+/* Pastille "exemple fictif" (obligatoire sur tout contenu inventé pour démonstration) */
+.fict{position:absolute;font-family:var(--f-text);font-weight:600;font-size:16px;letter-spacing:.14em;text-transform:uppercase;padding:9px 12px 8px;border:1.5px solid currentColor}
+/* Liste éditoriale (brèves) */
+.brief{border-top:2px solid currentColor;padding-top:22px}
+.brief + .brief{margin-top:34px}
+/* Repère de pagination de carrousel */
+.swipe{position:absolute;right:var(--m);bottom:58px;font-family:var(--f-text);font-size:20px;font-weight:500;letter-spacing:.06em}
+
+/* ---------- Graphiques ---------- */
+.chart text{font-family:var(--f-text)}
+.chart .axis{stroke:currentColor;stroke-width:1.5;opacity:.35}
+.chart .grid{stroke:currentColor;stroke-width:1;opacity:.14}
+
+/* ---------- Aperçu / grille de construction (activée avec ?grid=1) ---------- */
+.show-grid .page::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:repeating-linear-gradient(to right,transparent 0 72px,rgba(255,0,90,.12) 72px 128px,transparent 128px 152px);
+  background-size:80px 100%;background-position:0 0;
+  outline:1px dashed rgba(255,0,90,.6);outline-offset:-72px}
