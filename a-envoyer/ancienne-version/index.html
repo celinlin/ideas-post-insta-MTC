@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Identité éditoriale Instagram de Money Talks Club : benchmark, directions, système, templates, carrousels, feed, Stories, guides.">
+<title>Money Talks Club Editorial</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* Mise en page : un livret de marque. Colonne de lecture étroite, planches d'images à plat, à leur vrai ratio. */
+:root{
+  --prune:#66023C; --pistache:#E2E6BE; --creme:#F7F1E6; --aubergine:#2A0819; --rose:#EDCAD6; --or:#CBAA62; --olive:#6B7140;
+  --bg:#F7F1E6; --fg:#2A0819; --muted:#6A5560; --line:rgba(42,8,25,.18); --panel:#EFE7D8; --accent:#66023C;
+  --display:"Yeseva One", Georgia, serif; --edit:"Cormorant Garamond", Georgia, serif; --text:"Poppins", Arial, sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#2A0819;--fg:#F7F1E6;--muted:#CDB9C2;--line:rgba(247,241,230,.2);--panel:#3A1226;--accent:#E2E6BE;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2A0819;--fg:#F7F1E6;--muted:#CDB9C2;--line:rgba(247,241,230,.2);--panel:#3A1226;--accent:#E2E6BE;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.6 var(--text);margin:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto;padding-block:24px 96px}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,5vw,56px);line-height:1.02;color:var(--accent)}
+h3{font-size:24px;line-height:1.15}
+p{margin:0}
+.read{max-width:68ch}
+.read p+p{margin-top:.8em}
+.lab{font:600 12px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.edit{font-family:var(--edit);font-style:italic;font-size:1.35em;line-height:1.3}
+.muted{color:var(--muted)}
+section>*,.carousel>*,.two>*,.fam>*,.da>*,.pair>*{min-width:0}
+.pair img{width:100%;display:block}
+section{padding-block:72px 8px;border-top:2px solid var(--fg);margin-top:72px;display:grid;gap:28px}
+.sec-head{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;align-items:start}
+.sec-head .n{font:500 14px/1.2 var(--text);letter-spacing:.06em}
+@media (max-width:720px){.sec-head{grid-template-columns:1fr}}
+/* Ouverture */
+.cover{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:end;padding-top:24px}
+.cover h1{font-size:clamp(48px,8vw,112px);line-height:.92;color:var(--accent)}
+.cover .edit{font-size:clamp(22px,2.6vw,32px);margin-top:18px}
+.cover img{width:100%;display:block}
+.toc{columns:2;column-gap:24px;margin-top:28px;font-size:14px}
+.toc a{display:block;text-decoration:none;color:var(--fg);border-top:1px solid var(--line);padding:8px 0}
+.toc a span{font-variant-numeric:tabular-nums;color:var(--muted);margin-right:10px}
+@media (max-width:820px){.cover{grid-template-columns:1fr}}
+/* Planches */
+.plates{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.plates.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.plates.stories{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:820px){.plates.three,.plates.stories{grid-template-columns:repeat(2,minmax(0,1fr))}}
+figure{margin:0;min-width:0}
+figure img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;background:var(--panel)}
+.stories figure img{aspect-ratio:9/16}
+figcaption{font-size:13px;line-height:1.45;margin-top:10px}
+figcaption b{font-weight:600;display:block}
+.fam{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;border-top:1px solid var(--line);padding-top:28px}
+.fam h3{font-size:32px;color:var(--accent)}
+.fam .use{font-size:14px;margin-top:10px}
+@media (max-width:900px){.fam{grid-template-columns:1fr}}
+/* Carrousels : défilement horizontal natif */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,300px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.rail figure{scroll-snap-align:start}
+.angles{display:grid;gap:6px;font-size:14px}
+.angles li{list-style:none;padding:8px 0;border-top:1px solid var(--line)}
+.angles li.win{font-weight:600}
+.angles li.win::after{content:"  retenu";font:600 11px var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+ul.angles{padding:0;margin:0}
+.carousel{display:grid;gap:18px;border-top:1px solid var(--line);padding-top:28px}
+.carousel-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media (max-width:820px){.carousel-head{grid-template-columns:1fr}}
+.rail-nav{display:flex;gap:8px}
+.rail-nav button{font:500 13px var(--text);background:transparent;color:var(--fg);border:1.5px solid var(--fg);padding:6px 14px;cursor:pointer}
+.rail-nav button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+/* Tableaux */
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 12px 10px 0;border-top:1px solid var(--line);vertical-align:top}
+th{font:600 11px/1.3 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+td.s{text-align:center;padding-right:6px}
+td.avg{font-weight:600;color:var(--accent)}
+/* Système */
+.swatches{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+@media (max-width:820px){.swatches{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sw{min-height:150px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;font-size:12px;line-height:1.4}
+.sw b{font:400 20px/1.1 var(--display);margin-bottom:6px}
+.typo{display:grid;gap:0}
+.typo>div{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:24px;border-top:1px solid var(--line);padding:18px 0;align-items:baseline}
+@media (max-width:720px){.typo>div{grid-template-columns:1fr;gap:6px}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+.rules{display:grid;gap:0;padding:0;margin:0}
+.rules li{list-style:none;border-top:1px solid var(--line);padding:12px 0;font-size:15px}
+.rules li b{font-weight:600}
+.bench{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+@media (max-width:820px){.bench{grid-template-columns:1fr}}
+.bench article{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:8px;font-size:15px}
+.bench article h3{font-size:26px}
+.bench .take{font-size:14px}
+.bench .take b{color:var(--accent);font-weight:600}
+.mood{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:150px;gap:8px}
+.mood figure{position:relative;overflow:hidden}
+.mood figure img{height:100%;aspect-ratio:auto}
+.mood figure figcaption{position:absolute;left:0;bottom:0;margin:0;background:var(--creme);color:var(--aubergine);font-size:11px;padding:4px 8px}
+.mood .w2{grid-column:span 2}.mood .h2{grid-row:span 2}
+@media (max-width:820px){.mood{grid-template-columns:repeat(2,minmax(0,1fr))}.mood .w2{grid-column:span 2}}
+.note{background:var(--panel);padding:18px 20px;font-size:14px}
+.da{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+@media (max-width:900px){.da{grid-template-columns:1fr}}
+.da article{display:grid;gap:12px;align-content:start}
+.da .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.reco{border:2px solid var(--accent);padding:24px}
+code{font-size:13px;background:var(--panel);padding:1px 5px}
+pre{background:var(--panel);padding:16px;overflow-x:auto;font-size:13px;line-height:1.5}
+@media (prefers-reduced-motion:reduce){.rail{scroll-behavior:auto}}
+</style>
+
+<div class="wrap">
+
+<header class="cover">
+  <div>
+    <div class="lab">Money Talks Club · Identité éditoriale Instagram · décembre 2026</div>
+    <h1 style="margin-top:18px">Ce qu’on se dit autour de la table</h1>
+    <p class="edit">Une rédaction qui parle d’argent comme on en parle entre amis bien informés&nbsp;: précisément, avec du goût, et sans jamais faire la leçon.</p>
+    <nav class="toc" aria-label="Sommaire">
+      <a href="#benchmark"><span>01</span>Benchmark</a><a href="#moodboard"><span>02</span>Moodboard</a>
+      <a href="#directions"><span>03</span>Trois directions, une recommandation</a><a href="#systeme"><span>04</span>Système et composants</a>
+      <a href="#rubriques"><span>05</span>Les huit rubriques</a><a href="#familles"><span>06</span>Dix familles de templates</a>
+      <a href="#carrousels"><span>07</span>Quatre carrousels</a><a href="#communaute"><span>08</span>Communauté</a>
+      <a href="#feed"><span>09</span>Feed de 18 publications</a><a href="#stories"><span>10</span>Stories</a>
+      <a href="#english"><span>11</span>English edition</a><a href="#redaction"><span>12</span>Guide de rédaction</a>
+      <a href="#utilisation"><span>13</span>Guide d’utilisation</a><a href="#qualite"><span>14</span>Contrôle qualité</a>
+      <a href="#sources"><span>15</span>Sources et crédits</a>
+    </nav>
+  </div>
+  <figure><img src="../brandbook/img/A2.jpg" alt="Couverture ChatGPT : 900 millions d’utilisateurs, 50 millions de clients"></figure>
+</header>
+
+<!-- 01 BENCHMARK -->
+<section id="benchmark">
+  <div class="sec-head"><div class="sec-head n">01 · Benchmark</div>
+    <div class="read"><h2>Ce que font les autres, vu de près</h2>
+    <p style="margin-top:16px">Analyse faite le 1er décembre 2026 à partir des pages d’accueil consultées directement. Les comptes Instagram exigent une connexion&nbsp;: leurs publications n’ont pas pu être consultées, je ne les commente donc pas.</p></div></div>
+  <div class="bench">
+    <article><h3>The Next Big Sh*t</h3><p>Promesse chiffrée en tête («&nbsp;5 minutes par jour&nbsp;», «&nbsp;105&nbsp;000 entrepreneurs&nbsp;»), typo sans serif très grasse, rouge et noir, bandeau défilant des thèmes, visages des deux fondateurs et logos de marques lectrices.</p>
+      <p class="take"><b>À retenir&nbsp;:</b> la preuve sociale et la promesse de temps. <b>À éviter&nbsp;:</b> le registre «&nbsp;newsletter growth&nbsp;», trop proche des codes start-up.</p></article>
+    <article><h3>Morning Brew</h3><p>Fil d’articles avec surtitre de rubrique (Lifestyle, Government, Culture) et des titres qui posent un angle précis et un peu malicieux («&nbsp;Uncle Sam wants data centers on Army bases&nbsp;»). Des jeux et puzzles pour créer l’habitude.</p>
+      <p class="take"><b>À retenir&nbsp;:</b> le titre qui donne déjà l’information. <b>À éviter&nbsp;:</b> l’illustration générique et le bleu de marque très «&nbsp;app&nbsp;».</p></article>
+    <article><h3>Monocle</h3><p>Masthead serif en capitales, navigation par rubriques (Affairs, Business, Culture, Design…), illustrations maison au trait, colonnes denses, radio intégrée.</p>
+      <p class="take"><b>À retenir&nbsp;:</b> une architecture de rubriques stable qui fait «&nbsp;vraie rédaction&nbsp;». <b>À éviter&nbsp;:</b> la densité de quotidien, illisible sur Instagram.</p></article>
+    <article><h3>Female x Finance</h3><p>Fond crème, titre sans serif sur «&nbsp;serious careers&nbsp;» en serif italique, boutons pilules bordeaux, logos de partenaires (EY, Vogue, McKinsey). Entrée par la communauté et la carrière.</p>
+      <p class="take"><b>À retenir&nbsp;:</b> l’ambition sérieuse sans paillettes. <b>Attention&nbsp;:</b> leur bordeaux est proche de notre prune. On se distingue par le pistache, la photo et Yeseva One.</p></article>
+    <article><h3>STACKED · The Brickell Babes</h3><p>Logotype condensé + script, photo d’événement réelle (fondatrice sur scène, public flou), formules courtes et piquantes&nbsp;: «&nbsp;Soft power. Hard assets.&nbsp;», «&nbsp;The money talk your group chat isn’t having.&nbsp;»</p>
+      <p class="take"><b>À retenir&nbsp;:</b> la photo d’événement comme preuve de communauté, l’humour de ton. <b>À éviter&nbsp;:</b> les codes lifestyle Miami (glamour, wellness).</p></article>
+    <article><h3>Money with Katie</h3><p>Titre condensé immense («&nbsp;Think bigger about your money&nbsp;»), aplat orange, portrait de la fondatrice, beaucoup de pastilles et de surlignages.</p>
+      <p class="take"><b>À retenir&nbsp;:</b> une voix incarnée. <b>À éviter&nbsp;:</b> l’accumulation de badges et le registre coaching personnel.</p></article>
+    <article><h3>The Financial Diet</h3><p>Formes organiques terracotta, collage de photos d’événements, vignettes vidéo très colorées avec texte en surimpression.</p>
+      <p class="take"><b>À retenir&nbsp;:</b> la chaleur de la communauté. <b>À éviter&nbsp;:</b> la vignette YouTube surchargée.</p></article>
+    <article><h3>Non consultables</h3><p>SoFi (Smart Money Social Club), The Business of Fashion, Bloomberg Businessweek et le Financial Times ont bloqué l’accès automatisé (erreur 403 ou vérification anti-robot). Les comptes Instagram demandaient tous une connexion. Je n’ai pas non plus étudié en ligne les supper clubs de New York et Miami dans cette session. Je ne propose donc aucune analyse de ces sources&nbsp;: elle serait inventée.</p></article>
+  </div>
+  <div class="note"><b>Ce que Money Talks Club en garde.</b> Des titres qui donnent l’information (Morning Brew), une architecture de rubriques stable (Monocle), la communauté montrée par de vraies photos (STACKED), l’ambition sans paillettes (Female x Finance). <b>Ce qu’on laisse aux autres&nbsp;:</b> les pilules, les badges, le registre coaching et les vignettes surchargées. Notre territoire propre&nbsp;: la table, c’est-à-dire l’actualité économique transformée en sujet de conversation.</div>
+</section>
+
+<!-- 02 MOODBOARD -->
+<section id="moodboard">
+  <div class="sec-head"><div class="n">02 · Moodboard</div>
+    <div class="read"><h2>Archives, architecture, tables et machines</h2>
+    <p style="margin-top:16px">Uniquement des photographies réelles, toutes sous licence libre ou dans le domaine public, utilisées dans les maquettes. Quatre familles d’images se répondent&nbsp;: <b>l’archive</b> (terrasses 1900, corbeille de la Bourse, Wall Street 1960), <b>l’infrastructure</b> (centrales, racks, lignes haute tension), <b>les lieux de table</b> (bouillons, cafés) et <b>le portrait de presse</b>.</p></div></div>
+  <div class="mood">
+    <figure class="w2 h2"><img src="../brandbook/img/mood-terrasse.jpg" alt=""><figcaption>Archive · terrasse, vers 1900</figcaption></figure>
+    <figure class="h2"><img src="../brandbook/img/mood-rack.jpg" alt=""><figcaption>Infrastructure · rack</figcaption></figure>
+    <figure class="w2"><img src="../brandbook/img/mood-tmi2.jpg" alt=""><figcaption>Infrastructure · Three Mile Island</figcaption></figure>
+    <figure><img src="../brandbook/img/mood-walker.jpg" alt=""><figcaption>Portrait d’archive</figcaption></figure>
+    <figure class="w2"><img src="../brandbook/img/mood-julien2.jpg" alt=""><figcaption>Table · bouillon parisien</figcaption></figure>
+    <figure><img src="../brandbook/img/mood-altman.jpg" alt=""><figcaption>Portrait de presse</figcaption></figure>
+    <figure class="w2"><img src="../brandbook/img/mood-nyse.jpg" alt=""><figcaption>Archive · Wall Street</figcaption></figure>
+    <figure><img src="../brandbook/img/mood-coffee.jpg" alt=""><figcaption>Table · café</figcaption></figure>
+    <figure><img src="../brandbook/img/mood-bourse.jpg" alt=""><figcaption>Archive · palais Brongniart</figcaption></figure>
+    <figure class="w2"><img src="../brandbook/img/mood-applepark.jpg" alt=""><figcaption>Architecture · siège</figcaption></figure>
+    <figure><img src="../brandbook/img/mood-pylons.jpg" alt=""><figcaption>Infrastructure · réseau</figcaption></figure>
+    <figure><img src="../brandbook/img/mood-arnault.jpg" alt=""><figcaption>Portrait de presse</figcaption></figure>
+    <figure class="w2"><img src="../brandbook/img/mood-lv.jpg" alt=""><figcaption>Architecture · maison de luxe</figcaption></figure>
+  </div>
+  <div class="two">
+    <ul class="rules">
+      <li><b>Oui&nbsp;:</b> photos de presse et d’archives, lieux réels, objets réels, tables, foules, architecture, cadrages serrés et pleine page.</li>
+      <li><b>Oui, avec mention&nbsp;:</b> photomontages et détourages, toujours signalés par «&nbsp;Photomontage&nbsp;» ou «&nbsp;Portrait détouré&nbsp;» dans le crédit.</li>
+    </ul>
+    <ul class="rules">
+      <li><b>Non&nbsp;:</b> images générées, visages artificiels, robots, cerveaux, pièces flottantes, liasses, voitures de luxe, montres.</li>
+      <li><b>Non&nbsp;:</b> banques d’images impersonnelles (poignée de main, graphiques en verre, open space lumineux).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 03 DIRECTIONS -->
+<section id="directions">
+  <div class="sec-head"><div class="n">03 · Directions artistiques</div>
+    <div class="read"><h2>Trois pistes testées sur les mêmes sujets</h2>
+    <p style="margin-top:16px">Chaque piste traite deux contenus identiques, une actualité (Three Mile Island) et une question (le salaire), pour comparer à sujet égal.</p></div></div>
+  <div class="da">
+    <article><div class="pair"><img src="../brandbook/img/da1-a.jpg" alt=""><img src="../brandbook/img/da1-b.jpg" alt=""></div><h3>1 · Le Quotidien</h3><p class="muted" style="font-size:14px">Rigueur de journal&nbsp;: crème, noir et blanc, Poppins dominante, colonnes. Très crédible, mais froide, et proche de l’esthétique «&nbsp;broadsheet&nbsp;» que tout le monde imite. La couleur de marque disparaît.</p></article>
+    <article><div class="pair"><img src="../brandbook/img/da2-a.jpg" alt=""><img src="../brandbook/img/da2-b.jpg" alt=""></div><h3>2 · Le Salon</h3><p class="muted" style="font-size:14px">Prune et pistache pleins, Yeseva One immense, photos chaleureuses. Très reconnaissable et chaleureux, mais monotone sur 18 posts et moins crédible pour les chiffres.</p></article>
+    <article><div class="pair"><img src="../brandbook/img/da3-a.jpg" alt=""><img src="../brandbook/img/da3-b.jpg" alt=""></div><h3>3 · La Revue</h3><p class="muted" style="font-size:14px">Collage, bichromie, typographie éclatée, jeux de mots («&nbsp;Atome crochu&nbsp;»). La plus audacieuse, mais coûteuse à produire chaque semaine et risquée pour l’information immédiate.</p></article>
+  </div>
+  <div class="reco">
+    <div class="lab">Recommandation</div>
+    <h3 style="font-size:36px;margin-top:10px;color:var(--accent)">La Table&nbsp;: le Salon pour la voix, le Quotidien pour la rigueur, la Revue pour les grands sujets</h3>
+    <div class="read" style="margin-top:14px"><p>La couleur et Yeseva One portent l’identité (Salon). La grille, les sources, les dates et le noir et blanc portent la crédibilité (Quotidien). Le collage est réservé aux analyses, une à deux fois par semaine, là où une idée visuelle vaut plus qu’une photo (Revue). C’est cette direction qui est déclinée dans tout le système ci-dessous.</p></div>
+  </div>
+</section>
+
+<!-- 04 SYSTEME -->
+<section id="systeme">
+  <div class="sec-head"><div class="n">04 · Système</div>
+    <div class="read"><h2>Une grille, trois voix typographiques, sept couleurs</h2></div></div>
+  <div class="two">
+    <div style="display:grid;gap:14px"><div class="lab">La grille</div>
+      <div class="read"><p>Canevas 1080 × 1350. Douze colonnes de 56&nbsp;px, gouttières de 24&nbsp;px, marges de 72&nbsp;px&nbsp;: un pas régulier de 80&nbsp;px. Toute position se calcule par <code>72 + 80 × n</code>. Les marges de 72&nbsp;px protègent aussi le recadrage 3:4 de la grille de profil Instagram (34&nbsp;px rognés de chaque côté).</p>
+      <p>Stories 1080 × 1920&nbsp;: rien d’important dans les 250&nbsp;px du haut ni les 340&nbsp;px du bas, où se placent les éléments de l’interface Instagram.</p></div></div>
+    <div class="pair" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><img src="../brandbook/img/grid-A3.jpg" alt="Grille sur le template A3" style="width:100%"><img src="../brandbook/img/grid-D2.jpg" alt="Grille sur le template D2" style="width:100%"></div>
+  </div>
+  <div class="lab">Couleurs · dosage de la charte (35 / 30 / 15 / 10 / 5 / 3 / 2&nbsp;%)</div>
+  <div class="swatches">
+    <div class="sw" style="background:#66023C;color:#E2E6BE"><b>Prune</b>#66023C<br>Signature, fonds forts</div>
+    <div class="sw" style="background:#F7F1E6;color:#2A0819;outline:1px solid var(--line)"><b>Crème lait</b>#F7F1E6<br>Fond de lecture</div>
+    <div class="sw" style="background:#E2E6BE;color:#2A0819"><b>Pistache</b>#E2E6BE<br>Signature, fonds clairs</div>
+    <div class="sw" style="background:#2A0819;color:#F7F1E6"><b>Aubergine</b>#2A0819<br>Texte, nuit, chiffres</div>
+    <div class="sw" style="background:#EDCAD6;color:#66023C"><b>Rose poudré</b>#EDCAD6<br>Money Date, données secondaires</div>
+    <div class="sw" style="background:#CBAA62;color:#2A0819"><b>Or champagne</b>#CBAA62<br>Power Dinner, chronologies</div>
+    <div class="sw" style="background:#6B7140;color:#F7F1E6"><b>Olive</b>#6B7140<br>Détails, labels</div>
+  </div>
+  <p class="muted" style="font-size:14px">Associations de texte autorisées (contrastes de la charte)&nbsp;: pistache ou crème sur prune, prune ou aubergine sur pistache, prune sur crème, prune sur rose, or sur aubergine. Jamais pistache sur crème ni rose sur pistache pour du texte. Aucune rubrique n’a de couleur imposée&nbsp;: la couleur se choisit selon le sujet et la place dans le feed.</p>
+  <div class="lab">Typographie</div>
+  <div class="typo">
+    <div><span class="muted" style="font-size:13px">Yeseva One · 96–124&nbsp;px<br>Titres, chiffres, logo</span><span style="font:400 clamp(32px,5vw,64px)/1 var(--display);color:var(--accent)">942,5 milliards</span></div>
+    <div><span class="muted" style="font-size:13px">Poppins 600 · 42–60&nbsp;px<br>Titres longs, dépêches</span><span style="font:600 clamp(22px,3vw,34px)/1.15 var(--text);letter-spacing:-.02em">La Fed baisse ses taux d’un demi-point</span></div>
+    <div><span class="muted" style="font-size:13px">The Seasons italique · 40–50&nbsp;px<br>Chapôs, définitions, citations</span><span class="edit" style="font-size:clamp(22px,3vw,34px)">Ce qu’il reste quand tout est payé.</span></div>
+    <div><span class="muted" style="font-size:13px">Poppins 400 · 27–31&nbsp;px<br>Texte courant</span><span>Remettre une centrale en marche ne suffit pas&nbsp;: il faut la raccorder au réseau.</span></div>
+    <div><span class="muted" style="font-size:13px">Poppins 600 caps · 20&nbsp;px, +16&nbsp;%<br>Rubriques, labels</span><span class="lab">The Business Behind</span></div>
+    <div><span class="muted" style="font-size:13px">Poppins 400 · 18&nbsp;px<br>Sources, crédits</span><span style="font-size:13px">Source&nbsp;: S&amp;P Dow Jones Indices, 19 mars 2025</span></div>
+  </div>
+  <p class="muted" style="font-size:14px">The Seasons est payante hors Canva. Les maquettes utilisent Cormorant Garamond comme substitut quand The Seasons n’est pas installée&nbsp;; dans Canva, il suffit de remplacer la police. Yeseva One ne descend jamais sous 34&nbsp;px&nbsp;: en dessous, on passe à Poppins.</p>
+  <div class="lab">Bibliothèque de composants</div>
+  <div class="tbl"><table>
+    <thead><tr><th>Composant</th><th>Règle</th><th>Où</th></tr></thead>
+    <tbody>
+      <tr><td>Logo officiel</td><td>Fichier PNG de la charte, jamais redessiné. 136&nbsp;px de large en signature, 250&nbsp;px en fin de carrousel. Versions prune, pistache, or (charte), crème et aubergine (recolorisations à valider).</td><td>Un coin libre, jamais le même sur tout le feed</td></tr>
+      <tr><td>Filet de rubrique</td><td>Nom de rubrique en capitales + filet de 2&nbsp;px jusqu’à la marge + folio à droite.</td><td>Slides intérieures, data, brèves</td></tr>
+      <tr><td>Folio / repère de swipe</td><td>«&nbsp;3/7&nbsp;» en haut à droite, «&nbsp;→&nbsp;» en bas à droite. Pas de flèche animée ni de «&nbsp;swipe&nbsp;» écrit.</td><td>Carrousels</td></tr>
+      <tr><td>Bloc sources</td><td>18&nbsp;px, en bas à gauche, à 58&nbsp;px du bord. Toujours date + émetteur.</td><td>Toute publication factuelle</td></tr>
+      <tr><td>Crédit photo</td><td>«&nbsp;Photo&nbsp;: auteur · licence&nbsp;». Vertical en marge sur A3. «&nbsp;Photomontage&nbsp;» ou «&nbsp;Portrait détouré&nbsp;» en tête si l’image est retravaillée.</td><td>Toute photo</td></tr>
+      <tr><td>Guillemets MTC</td><td>« en Yeseva One, 200 à 620&nbsp;px. Le signe de The Money Question et des citations.</td><td>G1, G2, K3</td></tr>
+      <tr><td>Carton</td><td>Rectangle crème à angles vifs sur photo, comme une légende de presse. Jamais d’angles arrondis ni d’ombre.</td><td>B3</td></tr>
+      <tr><td>Mention «&nbsp;Exemple fictif&nbsp;»</td><td>Cadre fin, capitales 16&nbsp;px. Obligatoire sur tout contenu inventé (événement, témoignage, calcul illustratif).</td><td>J1–J3, K5, S4</td></tr>
+      <tr><td>Voile de lisibilité</td><td>Dégradé aubergine sous le texte sur photo. Fonctionnel, jamais décoratif&nbsp;; trois forces définies.</td><td>A1, G1, I2, S1</td></tr>
+    </tbody></table></div>
+</section>
+
+<!-- 05 RUBRIQUES -->
+<section id="rubriques">
+  <div class="sec-head"><div class="n">05 · Rubriques</div><div class="read"><h2>Huit rubriques, un rythme de rédaction</h2></div></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Rubrique</th><th>Ce qu’elle fait</th><th>Formats conseillés</th><th>Fréquence</th></tr></thead>
+    <tbody>
+      <tr><td><b>The Money Brief</b></td><td>L’actualité qui compte, expliquée en une phrase de contexte.</td><td>B, A, E</td><td>3 à 4 par semaine</td></tr>
+      <tr><td><b>The Business Behind</b></td><td>Le modèle économique derrière une entreprise, un produit, une tendance.</td><td>Carrousel A/D + F + K</td><td>1 par semaine</td></tr>
+      <tr><td><b>The AI Edit</b></td><td>L’IA par l’argent, l’énergie et les métiers. Jamais par la science-fiction.</td><td>A2, C3, E, F2</td><td>1 à 2 par semaine</td></tr>
+      <tr><td><b>Money &amp; Culture</b></td><td>Argent, mode, consommation, relations, lieux.</td><td>C1, I2, K2</td><td>1 par semaine</td></tr>
+      <tr><td><b>The Money Question</b></td><td>Une question à se poser ou à poser à quelqu’un, avec un repère factuel.</td><td>G1, G2, G3, S3</td><td>1 par semaine</td></tr>
+      <tr><td><b>Career &amp; Capital</b></td><td>Rémunération, bonus, actions gratuites, négociation, parcours.</td><td>I3, K4, K5</td><td>2 par mois</td></tr>
+      <tr><td><b>Money 101</b></td><td>Un concept expliqué avec un exemple chiffré, sans ton scolaire.</td><td>D1, D3, C2, K5</td><td>1 par semaine</td></tr>
+      <tr><td><b>At the Table</b></td><td>Les événements, les questions des dîners, les membres (avec leur accord écrit).</td><td>J1, J2, J3, S4</td><td>Selon l’agenda</td></tr>
+      <tr><td><b>The Weekly Edit</b></td><td>La sélection du vendredi, avec un mot du rédacteur en chef.</td><td>H1, H2, H3</td><td>Chaque vendredi</td></tr>
+    </tbody></table></div>
+</section>
+
+<!-- 06 FAMILLES -->
+<section id="familles">
+  <div class="sec-head"><div class="n">06 · Templates</div>
+    <div class="read"><h2>Dix familles, trois variantes chacune</h2><p style="margin-top:16px">Rendus à plat, au format réel 1080 × 1350. Chaque exemple utilise un contenu réel et sourcé, sauf mention «&nbsp;Exemple fictif&nbsp;». Cliquez une planche pour l’ouvrir en taille réelle. Tous les fichiers sont sur <a href="https://github.com/celinlin/ideas-post-insta-mtc">GitHub</a>.</p></div></div>
+  <div id="families"></div>
+  <div class="fam"><div><div class="lab">K</div><h3>Slides intérieures</h3><p class="use">Les pages de carrousel&nbsp;: le fait, l’analyse, la citation authentique, la liste, l’exemple chiffré, la fin avec question et sources.</p></div>
+    <div class="plates three" id="k-plates"></div></div>
+</section>
+
+<!-- 07 CARROUSELS -->
+<section id="carrousels">
+  <div class="sec-head"><div class="n">07 · Carrousels</div>
+    <div class="read"><h2>Quatre mini-articles</h2><p style="margin-top:16px">Pour chaque sujet, trois angles de titre ont été écrits avant de choisir. Chaque slide apporte une information nouvelle et change de composition.</p></div></div>
+  <div id="carousels"></div>
+</section>
+
+<!-- 08 COMMUNAUTE -->
+<section id="communaute">
+  <div class="sec-head"><div class="n">08 · Communauté</div>
+    <div class="read"><h2>At the Table</h2><p style="margin-top:16px">Des publications qui donnent envie de s’asseoir à la table&nbsp;: une invitation composée comme un menu, des fragments de conversation, un carton par format d’événement (couleur de la charte&nbsp;: rose pour Money Date, or pour Power Dinner, crème pour Markets Coffee). Tous les événements, dates et questions montrés ici sont <b>des exemples fictifs</b>, signalés comme tels sur les visuels. Les vraies publications utiliseront vos photos d’événements et des témoignages autorisés par écrit.</p></div></div>
+  <div class="plates" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">
+    <figure><a href="../brandbook/img/J1.jpg" target="_blank"><img src="../brandbook/img/J1.jpg" alt="Markets Coffee"></a><figcaption><b>Invitation · Markets Coffee</b>Template J1</figcaption></figure>
+    <figure><a href="../brandbook/img/J2.jpg" target="_blank"><img src="../brandbook/img/J2.jpg" alt="Power Dinner"></a><figcaption><b>Ce qu’on s’est dit · Power Dinner</b>Template J2</figcaption></figure>
+    <figure><a href="../brandbook/img/J3.jpg" target="_blank"><img src="../brandbook/img/J3.jpg" alt="Money Date"></a><figcaption><b>Carton · Money Date</b>Template J3</figcaption></figure>
+    <figure><a href="../brandbook/img/S4.jpg" target="_blank"><img src="../brandbook/img/S4.jpg" alt="Story Power Dinner" style="aspect-ratio:9/16"></a><figcaption><b>Story · Power Dinner</b>Template S4</figcaption></figure>
+  </div>
+</section>
+
+<!-- 09 FEED -->
+<section id="feed">
+  <div class="sec-head"><div class="n">09 · Feed</div>
+    <div class="read"><h2>Dix-huit publications, une rédaction</h2>
+    <p style="margin-top:16px">Recadrage 3:4 de la grille de profil, comme sur Instagram. Ordre pensé pour qu’aucune couleur de fond ne se répète côte à côte, sans damier&nbsp;: photo, chiffre, communauté, collage, typographie, question, portrait, données. Logos, titres et photos changent de position d’une case à l’autre.</p></div></div>
+  <div class="two" style="align-items:start">
+    <img src="../brandbook/img/feed-18.jpg" alt="Aperçu du feed de 18 publications" style="width:100%;max-width:560px">
+    <div class="tbl"><table><thead><tr><th>#</th><th>Publication</th><th>Rubrique</th></tr></thead><tbody id="feed-list"></tbody></table></div>
+  </div>
+</section>
+
+<!-- 10 STORIES -->
+<section id="stories">
+  <div class="sec-head"><div class="n">10 · Stories</div><div class="read"><h2>1080 × 1920, zones de sécurité respectées</h2><p style="margin-top:16px">Relais d’un carrousel, chiffre du jour, sondage The Money Question (zone réservée au sticker), annonce d’événement.</p></div></div>
+  <div class="plates stories">
+    <figure><a href="../brandbook/img/S1.jpg" target="_blank"><img src="../brandbook/img/S1.jpg" alt=""></a><figcaption><b>S1 · Relais de carrousel</b></figcaption></figure>
+    <figure><a href="../brandbook/img/S2.jpg" target="_blank"><img src="../brandbook/img/S2.jpg" alt=""></a><figcaption><b>S2 · Le chiffre</b></figcaption></figure>
+    <figure><a href="../brandbook/img/S3.jpg" target="_blank"><img src="../brandbook/img/S3.jpg" alt=""></a><figcaption><b>S3 · La question + sondage</b></figcaption></figure>
+    <figure><a href="../brandbook/img/S4.jpg" target="_blank"><img src="../brandbook/img/S4.jpg" alt=""></a><figcaption><b>S4 · Événement</b>Exemple fictif</figcaption></figure>
+  </div>
+</section>
+
+<!-- 11 ENGLISH -->
+<section id="english">
+  <div class="sec-head"><div class="n">11 · English edition</div><div class="read"><h2>Same system, English copy</h2><p style="margin-top:16px">Les templates sont bilingues&nbsp;: même structure de données, seuls les textes changent (et la typographie des nombres&nbsp;: 0.24 au lieu de 0,24). Le carrousel IA est traduit en entier, plus six publications et deux Stories.</p></div></div>
+  <div class="rail" id="en-rail" tabindex="0" aria-label="Édition anglaise"></div>
+</section>
+
+<!-- 12 REDACTION -->
+<section id="redaction">
+  <div class="sec-head"><div class="n">12 · Guide de rédaction</div><div class="read"><h2>Écrire comme on parle à table</h2></div></div>
+  <div class="two">
+    <div class="read">
+      <p><b>La voix.</b> Une personne brillante et chaleureuse qui a lu le dossier avant le dîner. Elle donne le fait, puis ce qu’il change. Elle peut être légèrement impertinente («&nbsp;Pas forcément dans cet ordre d’importance&nbsp;»), jamais moqueuse.</p>
+      <p><b>Le titre.</b> Écrire trois angles, garder le plus précis. Pour une actualité&nbsp;: sujet, verbe, chiffre ou nom propre («&nbsp;La Fed baisse ses taux d’un demi-point&nbsp;»). Pour une analyse&nbsp;: une question qu’on se pose vraiment («&nbsp;Pourquoi Louis Vuitton et Dior vous servent à déjeuner&nbsp;»). Une question en titre au maximum une fois sur trois.</p>
+      <p><b>Le chapô.</b> Une phrase en The Seasons italique qui ajoute une information, pas une reformulation du titre.</p>
+      <p><b>Les chiffres.</b> Toujours avec leur date, leur source et un point de comparaison. Un chiffre seul ne veut rien dire.</p>
+      <p><b>La fin.</b> Une question qui prolonge le sujet et qu’on aurait envie de poser à quelqu’un. Pas de «&nbsp;Dites-nous en commentaire&nbsp;», pas de «&nbsp;Enregistre ce post&nbsp;».</p>
+    </div>
+    <div>
+      <div class="tbl"><table><thead><tr><th>On n’écrit pas</th><th>On écrit</th></tr></thead><tbody>
+        <tr><td>L’IA transforme le monde.</td><td>Qui paie pour les 850 millions d’utilisateurs gratuits de ChatGPT&nbsp;?</td></tr>
+        <tr><td>Une révolution énergétique sans précédent.</td><td>Microsoft achète toute la production d’une centrale pendant 20 ans.</td></tr>
+        <tr><td>Ce que vous devez absolument savoir sur les rachats d’actions.</td><td>Même gâteau, moins de parts.</td></tr>
+        <tr><td>Le luxe redéfinit les règles du jeu.</td><td>Un sac s’achète une fois par an. Un déjeuner, cette semaine.</td></tr>
+        <tr><td>Bien plus qu’un simple café.</td><td>Trois graphiques, un café, une heure.</td></tr>
+      </tbody></table></div>
+      <ul class="rules" style="margin-top:18px">
+        <li><b>Bannis&nbsp;:</b> game changer, révolution, nouvelle ère, redéfinir, incontournable, «&nbsp;Et si…&nbsp;», «&nbsp;Dans un monde…&nbsp;», les tirets longs en série, les énumérations systématiques en trois, les emojis.</li>
+        <li><b>Rigueur&nbsp;:</b> distinguer «&nbsp;selon l’entreprise&nbsp;» d’un fait vérifié. Signaler les chiffres non vérifiés par un tiers. Écrire «&nbsp;L’analyse MTC&nbsp;» au-dessus d’une opinion.</li>
+        <li><b>Jamais&nbsp;:</b> de citation reformulée entre guillemets, de chiffre arrondi pour faire joli, de conseil d’investissement personnalisé.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><b>Check-list avant publication.</b> 1. Le fait et sa date sont vérifiés sur la source primaire. 2. Les chiffres et citations sont recopiés tels quels, avec traduction et original pour une citation étrangère. 3. Le contexte économique tient en une phrase. 4. Faits, hypothèses et opinions sont séparés. 5. Les sources sont sur le visuel. 6. La licence de chaque photo autorise la publication sur un réseau social et le crédit est complet. 7. Tout montage est signalé. 8. Tout contenu inventé porte «&nbsp;Exemple fictif&nbsp;».</div>
+</section>
+
+<!-- 13 UTILISATION -->
+<section id="utilisation">
+  <div class="sec-head"><div class="n">13 · Guide d’utilisation</div><div class="read"><h2>Produire une publication en vingt minutes</h2></div></div>
+  <div class="two">
+    <div class="read">
+      <p><b>1. Choisir la famille selon le sujet, pas selon l’habitude.</b> Une annonce forte avec une bonne photo&nbsp;: A. Une dépêche&nbsp;: B. Une idée abstraite&nbsp;: C. Un concept&nbsp;: D. Un chiffre&nbsp;: E. Une comparaison ou une évolution&nbsp;: F. Une question&nbsp;: G. Le vendredi&nbsp;: H. Une personne&nbsp;: I. Un événement&nbsp;: J.</p>
+      <p><b>2. Regarder le feed.</b> Ne pas publier deux fois de suite la même famille ni la même couleur de fond. Pas plus d’un collage tous les cinq posts.</p>
+      <p><b>3. Remplir le contenu.</b> Dans Canva&nbsp;: dupliquer la page du PDF importé, remplacer texte et photo. Dans le studio HTML&nbsp;: copier une entrée de <code>content-fr.js</code>, changer ses textes, relancer le rendu.</p>
+      <p><b>4. Titre court ou long.</b> Chaque template accepte une taille de titre (<code>tsize</code>). Titre court&nbsp;: 96 à 124&nbsp;px. Titre long&nbsp;: 52 à 72&nbsp;px, ou Poppins 600 (familles B, D2).</p>
+      <p><b>5. Contrôler sur téléphone</b> à taille réelle&nbsp;: titre lisible sans zoom, sources lisibles, rien sous le logo.</p>
+    </div>
+    <div style="display:grid;gap:14px">
+      <div class="lab">Fichiers livrés</div>
+      <ul class="rules">
+        <li><b>studio/</b> · le système éditable&nbsp;: <code>system.css</code> (tokens, typo, composants), <code>templates.js</code> (34 templates commentés), <code>content-fr.js</code> et <code>content-en.js</code> (tous les textes), photos et logos.</li>
+        <li><b>exports/fr</b> et <b>exports/en</b> · 82 PNG prêts à publier, 1080 × 1350 et 1080 × 1920.</li>
+        <li><b>exports/MTC_templates_*.pdf</b> · toutes les pages en PDF vectoriel (texte éditable, images séparées) pour Canva ou Figma.</li>
+      </ul>
+      <div class="lab">Dans Canva</div>
+      <p style="font-size:15px">Glisser le PDF dans Canva&nbsp;: chaque page devient un design aux calques séparés (textes, photos, aplats, logo). Remplacer Cormorant Garamond par The Seasons, vérifier Yeseva One et Poppins, puis enregistrer chaque page comme modèle de marque.</p>
+      <div class="lab">Dans le studio</div>
+      <pre>cd studio
+node render.js fr          # tous les visuels FR
+node render.js fr A1,E2    # quelques visuels
+node render.js en --pdf    # EN + PDF éditables
+# aperçu avec la grille : index.html?grid=1&amp;id=A3</pre>
+    </div>
+  </div>
+</section>
+
+<!-- 14 QUALITE -->
+<section id="qualite">
+  <div class="sec-head"><div class="n">14 · Contrôle qualité</div>
+    <div class="read"><h2>Chaque création notée sur 10</h2><p style="margin-top:16px">Auto-évaluation après relecture à taille réelle. Les notes de cette grille sont mes jugements, pas une mesure. Les créations retravaillées sont signalées&nbsp;; les points faibles restants sont écrits.</p></div></div>
+  <div class="tbl"><table id="qa"><thead><tr><th>Création</th><th>DA</th><th>Orig.</th><th>Photo</th><th>Lisib.</th><th>Sujet</th><th>Titre</th><th>Wording</th><th>Rigueur</th><th>Marque</th><th>Lire</th><th>Partage</th><th>Club</th><th>Moy.</th><th>Notes</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<!-- 15 SOURCES -->
+<section id="sources">
+  <div class="sec-head"><div class="n">15 · Sources et crédits</div><div class="read"><h2>Tout ce qui est affirmé, et d’où ça vient</h2></div></div>
+  <div class="two">
+    <div class="read" style="font-size:14px">
+      <div class="lab" style="margin-bottom:12px">Faits et chiffres</div>
+      <p>S&amp;P Dow Jones Indices, communiqué du 19 mars 2025 (rachats 2024&nbsp;: 942,5&nbsp;Md$&nbsp;; 2023&nbsp;: 795,2&nbsp;Md$&nbsp;; dividendes&nbsp;: 629,6&nbsp;Md$&nbsp;; Apple&nbsp;: 104,2&nbsp;Md$&nbsp;; total&nbsp;: 1&nbsp;572&nbsp;Md$).</p>
+      <p>AIE, <i>Energy and AI</i>, avril 2025 (415&nbsp;TWh en 2024, 945&nbsp;TWh en 2030 en scénario central).</p>
+      <p>Google Cloud, «&nbsp;Measuring the environmental impact of AI inference&nbsp;», 21 août 2025 (0,24&nbsp;Wh)&nbsp;; Sam Altman, «&nbsp;The Gentle Singularity&nbsp;», 10 juin 2025 (0,34&nbsp;Wh).</p>
+      <p>OpenAI, 900 millions d’utilisateurs hebdomadaires et 50 millions d’abonnés (TechCrunch, 27 févr. 2026)&nbsp;; billet sur la publicité, 16 janv. 2026.</p>
+      <p>Constellation, 20 sept. 2024&nbsp;; World Nuclear News (avr. 2026) et E&amp;E News (juin 2026) sur le raccordement de Crane.</p>
+      <p>Federal Reserve, FOMC du 18 sept. 2024&nbsp;; WSJ, 20 sept. 2024 (Qualcomm/Intel)&nbsp;; BlackRock, 17 sept. 2024&nbsp;; Meta, 17 sept. 2024.</p>
+      <p>Loi n°&nbsp;2022-1158 du 16 août 2022 et décret n°&nbsp;2023-417 du 31 mai 2023&nbsp;; directive (UE) 2023/970&nbsp;; SEC, règle 10b-18 (1982)&nbsp;; Inflation Reduction Act.</p>
+      <div class="note" style="margin-top:18px"><b>À revérifier le jour de la publication&nbsp;:</b> le statut du redémarrage de Crane (décision FERC attendue à l’été 2026, non confirmée dans mes recherches), le dernier chiffre d’utilisateurs de ChatGPT (des chiffres plus récents circulent, non confirmés par une source primaire), les tarifs OpenAI, les dates exactes d’ouverture des restaurants Louis Vuitton et Dior. La semaine du Weekly Edit est un exemple d’archive (septembre 2024).</div>
+    </div>
+    <div style="font-size:14px">
+      <div class="lab" style="margin-bottom:12px">Photographies (Wikimedia Commons)</div>
+      <div class="tbl"><table><thead><tr><th>Image</th><th>Auteur</th><th>Licence</th></tr></thead><tbody id="credits"></tbody></table></div>
+      <p class="muted" style="margin-top:12px">Les licences CC BY et CC BY-SA exigent le crédit de l’auteur et de la licence&nbsp;; CC BY-SA impose aussi que les adaptations soient partagées sous la même licence. Le portrait de Bernard Arnault (CC BY-SA) n’est donc pas détouré. Le logo et les marques citées restent la propriété de leurs titulaires.</p>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<script>
+const FAM = [
+ ['A','Magazine Cover','Une photo forte, un grand titre, un logo discret. Pour les annonces et les grandes entreprises.',[['A1','Pleine page'],['A2','Titre derrière le sujet'],['A3','Photo deux tiers + bandeau']]],
+ ['B','Editorial News','Une actualité datée, un visuel directement lié, un titre factuel et « pourquoi ça compte ».',[['B1','Photo encadrée'],['B2','Split photo / dépêche'],['B3','Photo pleine + carton']]],
+ ['C','Creative Collage','Une idée visuelle, des photos découpées. Toujours signalé comme photomontage.',[['C1','La fente'],['C2','Tranches décalées'],['C3','Jeu d’échelle']]],
+ ['D','Bold Typography','Le mot ou le signe devient l’image. Pour les concepts et les règles.',[['D1','Le signe'],['D2','Le chiffre-mot'],['D3','L’équation']]],
+ ['E','The Big Number','Un chiffre, son contexte, sa source. Jamais sorti de son contexte.',[['E1','Le chiffre seul'],['E2','Avec comparaison'],['E3','Le ratio rendu visible']]],
+ ['F','Data Story','Des graphiques exacts et directement lisibles, étiquetés sur les marques. Quatre types : évolution, comparaison, chronologie, répartition (+ surfaces proportionnelles en carrousel).',[['F1','Évolution'],['F2','Comparaison'],['F3','Chronologie']]],
+ ['G','The Conversation','Une question qu’on a envie d’envoyer à quelqu’un, avec un repère factuel.',[['G1','Question sur photo'],['G2','Guillemets géants'],['G3','Question + définition']]],
+ ['H','The Weekly Edit','La sélection du rédacteur en chef : un sommaire, un sujet principal, des brèves.',[['H1','Couverture-sommaire'],['H2','Le sujet de la semaine'],['H3','Brèves en colonnes']]],
+ ['I','Editorial Portrait','Un portrait de presse ou d’archive, traité comme dans un magazine.',[['I1','Portrait + fiche'],['I2','Pleine page'],['I3','Tirage d’archive']]],
+ ['J','Community & Lifestyle','Tables, cafés, conversations. Exemples fictifs signalés.',[['J1','L’invitation'],['J2','Ce qu’on s’est dit'],['J3','Le carton']]],
+];
+const fig = (id, t, sub) => `<figure><a href="../brandbook/img/${id}.jpg" target="_blank"><img src="../brandbook/img/${id}.jpg" alt="${t}" loading="lazy"></a><figcaption><b>${t}</b>${sub || ''}</figcaption></figure>`;
+document.getElementById('families').innerHTML = FAM.map(([k, n, u, v]) => `<div class="fam"><div><div class="lab">${k}</div><h3>${n}</h3><p class="use">${u}</p></div><div class="plates three">${v.map(([id, t]) => fig(id, t, 'Template ' + id)).join('')}</div></div>`).join('');
+document.getElementById('k-plates').innerHTML = [['tech-2','K1 · Le fait'],['cul-4','K2 · L’analyse'],['ia-5','K3 · La citation'],['ia-6','K4 · La liste'],['fin-3','K5 · L’exemple chiffré'],['tech-7','K6 · Question et sources']].map(([i, t]) => fig(i, t)).join('');
+
+const CAR = [
+ ['tech','Tech · The Business Behind','Three Mile Island doit redémarrer. Son client : Microsoft.',['Microsoft va acheter toute l’électricité d’une centrale nucléaire pendant 20 ans','Les data centers ont trouvé leur fournisseur préféré : le nucléaire','Three Mile Island doit redémarrer. Son client : Microsoft.'],2,7,'Accroche (photo) → le fait → le contexte en données → le mécanisme → la chronologie → le vrai goulot → la question.'],
+ ['ia','IA · The AI Edit','900 millions d’utilisateurs, 50 millions de clients',['Qui paie réellement pour nos conversations avec l’IA ?','Ce que coûte une question posée à ChatGPT','900 millions d’utilisateurs, 50 millions de clients'],2,7,'Portrait détouré → le ratio → l’inférence expliquée → les chiffres d’énergie et leurs limites → la citation authentique → les quatre sources de revenus → la question.'],
+ ['fin','Finance · Money 101','Pourquoi les entreprises rachètent leurs propres actions',['942,5 milliards de dollars : le record discret de Wall Street','Que se passe-t-il quand une entreprise rachète ses actions ?','Pourquoi les entreprises rachètent leurs propres actions'],2,7,'Le signe ÷ → le chiffre record → le calcul (exemple fictif signalé) → l’histoire (1982) → sept ans de données → la répartition et le débat → la question et l’avertissement.'],
+ ['cul','Money & Culture','Pourquoi Louis Vuitton et Dior vous servent à déjeuner',['Pourquoi les marques de luxe ouvrent-elles des restaurants ?','Le luxe a trouvé un produit qu’on achète plus souvent qu’un sac','Pourquoi Louis Vuitton et Dior vous servent à déjeuner'],2,6,'Le collage → Osaka 2020 → l’empire de l’hospitalité → l’analyse (signalée comme telle) → le portrait → la question.'],
+];
+document.getElementById('carousels').innerHTML = CAR.map(([k, n, t, ang, w, cnt, prog]) => `<div class="carousel"><div class="carousel-head"><div><div class="lab">${n} · ${cnt} slides</div><h3 style="font-size:32px;margin-top:10px;color:var(--accent)">${t}</h3><p class="muted" style="font-size:14px;margin-top:10px">${prog}</p></div>
+ <div><div class="lab" style="margin-bottom:8px">Angles de titre testés</div><ul class="angles">${ang.map((a, i) => `<li class="${i === w ? 'win' : ''}">${a}</li>`).join('')}</ul></div></div>
+ <div class="rail" id="rail-${k}" tabindex="0" aria-label="${n}">${Array.from({ length: cnt }, (_, i) => fig(`${k}-${i + 1}`, `${i + 1}/${cnt}`)).join('')}</div>
+ <div class="rail-nav"><button data-r="rail-${k}" data-d="-1" id="prev-${k}">Précédent</button><button data-r="rail-${k}" data-d="1" id="next-${k}">Suivant</button></div></div>`).join('');
+document.getElementById('en-rail').innerHTML = ['en-A1','en-C1','en-D1','en-E1','en-G1','en-J1','en-ia-1','en-ia-2','en-ia-3','en-ia-4','en-ia-5','en-ia-6','en-ia-7'].map(i => fig(i, i.replace('en-', ''))).join('');
+document.querySelectorAll('.rail-nav button').forEach(b => b.addEventListener('click', () => { const r = document.getElementById(b.dataset.r); r.scrollBy({ left: +b.dataset.d * r.clientWidth * .8, behavior: 'smooth' }); }));
+document.querySelectorAll('.rail').forEach(r => r.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); r.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * r.clientWidth * .8, behavior: 'smooth' }); } }));
+
+const FEED = [['A1','Three Mile Island · photo','Business Behind'],['E1','0,24 Wh','AI Edit'],['J1','Markets Coffee','At the Table'],['C3','Qui finance la course à l’IA ?','AI Edit'],['D2','3 clics','Business Behind'],['G3','À partir de quel revenu…','Money Question'],['I2','Bernard Arnault','Money & Culture'],['G1','Votre salaire à vos amis ?','Money Question'],['J2','Power Dinner','At the Table'],['D3','CA ≠ bénéfice','Money 101'],['F1','Sept ans de rachats','Money 101'],['A2','ChatGPT, 1 sur 18','AI Edit'],['E3','1 sur 18','AI Edit'],['H1','The Weekly Edit n° 38','Weekly Edit'],['C1','Louis Vuitton, Dior','Money & Culture'],['B3','Qualcomm × Intel','Money Brief'],['D1','Racheter ses actions','Money 101'],['I3','Madam C. J. Walker','Career & Capital']];
+document.getElementById('feed-list').innerHTML = FEED.map((f, i) => `<tr><td>${i + 1}</td><td>${f[1]} <span class="muted">(${f[0]})</span></td><td>${f[2]}</td></tr>`).join('');
+
+// Notes sur 10 : DA, originalité, photo, lisibilité, sujet, titre, wording, rigueur, marque, envie de lire, partage, envie de rejoindre
+const QA = [
+ ['A1 · Three Mile Island',[8,7,8,9,9,9,8,9,8,9,8,7],'Retravaillé : photo N&B granuleuse remplacée par l’archive couleur du DOE, titre passé en haut, chapô supprimé.'],
+ ['A2 · ChatGPT, titre derrière',[9,8,8,9,9,8,8,9,9,9,8,7],'Le concept le plus « couverture » du système.'],
+ ['A3 · Apple Park',[7,6,8,9,8,8,8,10,8,7,7,6],'Efficace mais classique ; à réserver aux actualités avec une très bonne photo.'],
+ ['B1 · Publicité ChatGPT',[7,6,7,9,9,8,8,9,8,8,7,6],'Format de dépêche volontairement sobre.'],
+ ['B2 · La Fed',[8,7,8,9,8,8,8,10,8,7,6,6],''],
+ ['B3 · Qualcomm × Intel',[8,7,7,9,8,8,8,9,8,7,6,5],'La photo d’Intel est en CC BY-SA : crédit obligatoire.'],
+ ['C1 · Luxe, la fente',[8,8,8,8,9,9,9,8,9,9,9,8],'Retravaillé : la fente débordait sur le titre, crédits déplacés.'],
+ ['C2 · Tranches, la Bourse',[8,8,8,9,8,8,8,8,8,8,7,7],'Le numéro d’archive visible sur le tirage est assumé.'],
+ ['C3 · Jeu d’échelle',[8,8,7,9,9,8,8,8,8,8,8,7],'Retravaillé : la photo de puce (texte chinois, rendu « catalogue ») a été abandonnée pour un vrai rack.'],
+ ['D1 · ÷',[9,9,'—',9,9,8,8,9,9,8,8,7],''],
+ ['D2 · 3 clics',[9,9,'—',8,9,8,8,9,9,8,9,7],'Retravaillé : le « 3 » chevauchait le texte.'],
+ ['D3 · CA ≠ bénéfice',[8,7,'—',9,9,9,9,9,9,8,9,7],''],
+ ['E1 · 0,24 Wh',[9,8,'—',9,9,8,9,10,9,9,8,7],'Les réserves de méthode sont sur le visuel.'],
+ ['E2 · 942,5 Md$',[8,7,'—',9,8,8,8,10,8,8,7,6],''],
+ ['E3 · 1 sur 18',[8,8,'—',9,9,9,9,9,9,9,8,7],'Le calcul MTC est indiqué comme tel.'],
+ ['F1 · Rachats 2018-2024',[8,7,'—',9,8,8,8,10,8,8,8,6],''],
+ ['F2 · Énergie par requête',[8,7,'—',9,9,8,9,10,8,8,8,6],'Le meilleur exemple de rigueur : les chiffres sont présentés avec leurs limites.'],
+ ['F3 · Chronologie nucléaire',[8,7,'—',8,9,8,8,9,9,8,7,6],'Retravaillé : axe et puces décalés.'],
+ ['G1 · Le salaire',[8,7,9,8,9,9,9,9,9,9,9,9],'Voile renforcé pour la lisibilité.'],
+ ['G2 · Les rachats',[8,8,'—',9,8,8,9,9,9,8,8,8],''],
+ ['G3 · Se sentir riche',[8,8,'—',9,9,9,9,9,9,9,9,8],''],
+ ['H1–H3 · Weekly Edit',[8,7,8,8,8,8,9,9,9,8,7,7],'Exemple d’archive (sept. 2024). H2 retravaillé : titre et texte se touchaient.'],
+ ['I1 · Sam Altman',[8,7,8,9,8,8,8,9,8,8,7,6],'Retravaillé : logo déplacé sur la photo.'],
+ ['I2 · Bernard Arnault',[8,7,9,8,8,8,8,9,8,8,7,6],'Voile renforcé, nom remonté.'],
+ ['I3 · Madam C. J. Walker',[9,8,9,9,9,8,9,9,9,9,9,8],'Les estimations de fortune sont données en fourchette.'],
+ ['J1 · Markets Coffee',[8,7,8,9,8,8,8,'—',9,8,7,9],'Exemple fictif. Retravaillé : titre trop large, logo illisible.'],
+ ['J2 · Power Dinner',[9,8,9,9,8,8,9,'—',9,9,8,9],'Exemple fictif. Photo d’illustration (bouillon parisien), pas de l’événement.'],
+ ['J3 · Money Date',[8,7,8,9,8,8,8,'—',9,8,7,9],'Exemple fictif.'],
+ ['Carrousel Tech',[8,8,8,9,9,9,8,9,9,9,8,7],'Statut de Crane à revérifier avant publication.'],
+ ['Carrousel IA',[9,8,8,9,9,9,9,9,9,9,9,7],'Retravaillé : le portrait n’apparaît plus qu’une fois.'],
+ ['Carrousel Finance',[8,8,8,9,9,8,9,10,9,8,8,6],'Mention « pas un conseil en investissement ».'],
+ ['Carrousel Money & Culture',[9,8,8,8,9,9,9,8,9,9,9,8],'Dates d’ouverture à reconfirmer auprès des maisons.'],
+ ['Stories S1–S4',[8,7,8,9,8,8,8,9,9,8,7,8],'Retravaillé : S1 (photo), S3 (sticker sur le titre), S4 (chevauchements).'],
+];
+document.querySelector('#qa tbody').innerHTML = QA.map(([n, s, note]) => { const nums = s.filter(x => typeof x === 'number'); const avg = (nums.reduce((a, b) => a + b, 0) / nums.length).toFixed(1).replace('.', ','); return `<tr><td>${n}</td>${s.map(x => `<td class="s">${x}</td>`).join('')}<td class="s avg">${avg}</td><td style="min-width:240px">${note}</td></tr>`; }).join('');
+
+const CRED = [['Three Mile Island (archive)','Département de l’Énergie des États-Unis','Domaine public'],['Sam Altman (2022)','Village Global','CC BY 2.0'],['Sam Altman (2019)','TechCrunch','CC BY 2.0'],['Bernard Arnault (2017)','Jérémy Barande / École polytechnique','CC BY-SA 2.0'],['Madam C. J. Walker','Addison N. Scurlock','Domaine public'],['Wall Street, salle des marchés','Thomas J. O’Halloran, Library of Congress','Domaine public'],['Terrasse de café, Paris','Paul Géniaux, Paris Musées','CC0'],['Bouillon Julien, Paris','Bouillon Julien','CC0'],['Palais Brongniart','Léon Auguste, Paris Musées','CC0'],['Rack et technicien, NERSC','Derrick Coetzee','CC0'],['Apple Park','Nils Huenerfuerst','CC0'],['Eccles Building','Federal Reserve','Domaine public'],['Siège d’Intel','Coolcaesar','CC BY-SA 4.0'],['Immeuble Louis Vuitton, Paris','Fred Romero','CC BY 2.0'],['Café','Shixart1985','CC BY 2.0'],['Lignes haute tension','Kkiefuik','CC BY 4.0']];
+document.getElementById('credits').innerHTML = CRED.map(c => `<tr><td>${c[0]}</td><td>${c[1]}</td><td>${c[2]}</td></tr>`).join('');
+</script>
